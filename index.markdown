@@ -7,14 +7,25 @@ permalink: /
 <div class="hero">
   <div>
     <h1>Practical notes on search and research</h1>
-    <p class="intro">Audits, guides and market research from Karan Dave, SEO analyst in Ahmedabad.</p>
-    <a class="button" href="#solutions">Explore solutions</a>
+    <p class="intro">Guides, audits and market research by Karan Dave, SEO Analyst at SHALIGRAM.</p>
+    <a class="button" href="#insights">Browse the guides</a>
   </div>
-  <aside class="feature" aria-label="Featured research">
-    <p class="eyebrow">Featured research</p>
-    <h2>Why Ahmedabad riders consider electric two-wheelers</h2>
-    <p>Explore what the survey found about costs and battery range.</p>
-    <a href="{{ '/market%20research/consumer%20behavior/ev-adoption-ahmedabad-consumer-factors/' | relative_url }}">Read the EV study ↗</a>
+  <aside class="feature review-panel" aria-labelledby="review-title">
+    <p class="eyebrow">On-page SEO</p>
+    <h2 id="review-title">Review a page in three steps</h2>
+    <details name="on-page-review" open>
+      <summary>Search intent</summary>
+      <p>What does the reader need to do? A checklist page should help them carry out the review directly.</p>
+    </details>
+    <details name="on-page-review">
+      <summary>Page structure</summary>
+      <p>Place the main answer early and make each step easy to find under a descriptive heading.</p>
+    </details>
+    <details name="on-page-review">
+      <summary>Internal links</summary>
+      <p>Link to an audit example where it will help readers apply the checklist.</p>
+    </details>
+    <a href="{{ '/seo-playbook/' | relative_url }}">Open the on-page playbook ↗</a>
   </aside>
 </div>
 
@@ -42,6 +53,12 @@ permalink: /
     </article>
     {% endfor %}
   </div>
+</section>
+
+<section id="selected-work">
+  <h2>Selected work</h2>
+  {% include research-cards.html %}
+  <p class="section-link"><a href="{{ '/projects/' | relative_url }}">Explore all projects ↗</a></p>
 </section>
 
 <section id="insights">

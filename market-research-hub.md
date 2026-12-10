@@ -5,11 +5,11 @@ layout: single
 author_profile: true
 ---
 
-This page collects all my market research projects – from EV adoption studies to consumer psychology experiments. Each piece includes real data and actionable takeaways for Ahmedabad businesses.
+This page collects market research and consumer behavior articles, including our studies of electric two-wheeler purchases and AI in marketing.
 
 ## 📈 EV & Automotive Research
 
-- [EV Adoption in Ahmedabad: Consumer Factors Behind the Shift from Petrol](https://karandave211.github.io/market%20research/consumer%20behavior/ev-adoption-ahmedabad-consumer-factors/) – Primary research on what drives EV purchases.
+- [Electric two-wheeler purchase decisions in Ahmedabad](https://karandave211.github.io/market%20research/consumer%20behavior/ev-adoption-ahmedabad-consumer-factors/) – Secondary research and hypothetical scenarios on EV purchase decisions.
 
 ## 🧠 Consumer Psychology
 

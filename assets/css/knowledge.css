@@ -57,3 +57,20 @@ main > section { padding-block: 2.4rem; border-top: 1px solid #d9dbce; }
 #solutions { background: #e5ecde; border: 1px solid #c6d3c4; padding-inline: clamp(1rem, 4vw, 2.25rem); margin-bottom: 1.8rem; }
 #solutions .rows a:hover { background: #fcfaf4; }
 #services .card { border-left: 3px solid #245843; }
+
+.review-panel details { border-top: 1px solid #c6d3c4; padding-block: .6rem; }
+.review-panel details p { margin: .45rem 0 0; }
+.review-panel summary { cursor: pointer; color: #245843; font-weight: 700; }
+.review-panel > a { display: inline-block; margin-top: .75rem; }
+.project-card { padding: 0; overflow: hidden; }
+.project-themes { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .6rem; min-height: 7.4rem; padding: 1rem; background: #e5ecde; color: #245843; }
+.project-themes.ai { background: #efe5d7; color: #594335; }
+.project-themes span { border: 1px solid currentColor; border-radius: 2px; padding: .3rem .55rem; font-size: .85rem; }
+.project-copy { padding: clamp(1.1rem, 3vw, 1.65rem); }
+.section-link { margin: 1rem 0 0; }
+.study { max-width: 54rem; margin: 0 auto; padding-bottom: 3rem; }
+.study h1 { max-width: none; font-size: clamp(2.45rem, 5vw, 4rem); }
+.study h2 { margin-top: 1.5rem; font-size: clamp(1.5rem, 4vw, 2rem); }
+.study table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.study th, .study td { padding: .65rem; border: 1px solid #c6d3c4; overflow-wrap: anywhere; text-align: left; }
+.study th { background: #e5ecde; }
