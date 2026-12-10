@@ -37,8 +37,8 @@
     "deliverable": "A report explaining what changed, what remains uncertain and what to investigate next.",
     "label": "Available guide",
     "result": "Page and query review",
-    "evidence": "/seo/technical%20seo/google-search-console-audit-guide/",
-    "link": "/seo/google%20search%20console/google-search-console-audit-guide/",
+    "evidence": "Use the published guide to review page and query data in Search Console.",
+    "link": "/seo/technical%20seo/google-search-console-audit-guide/",
     "action": "Read the Search Console guide"
   },
   {
@@ -51,8 +51,22 @@
     "deliverable": "Findings with the method and limitations alongside them.",
     "label": "Published finding",
     "result": "Cost of ownership",
-    "evidence": "The Ahmedabad EV study identifies costs as a key consideration for the people surveyed.",
-    "link": "/market-research-hub/",
-    "action": "Explore the research hub"
+    "evidence": "The EV dissertation identifies affordability as a central barrier in its synthesis of secondary research.",
+    "link": "/market%20research/consumer%20behavior/ev-adoption-ahmedabad-consumer-factors/",
+    "action": "Read the EV research"
+  },
+  {
+    "slug": "local-seo",
+    "name": "Local SEO",
+    "scope": "Google Business Profile and location pages",
+    "summary": "Make local business information easier to find and use.",
+    "problem": "Local customers struggle to find the right location",
+    "approach": "Review Google Business Profile information alongside the relevant page content and on-page SEO.",
+    "deliverable": "A prioritized list of profile and page improvements for each location.",
+    "label": "Professional work",
+    "result": "Shree Swaminarayan Jewellers",
+    "evidence": "I worked on Google Business Profile optimization and on-page SEO for Shree Swaminarayan Jewellers.",
+    "link": "/local-seo/#approach",
+    "action": "See the local SEO approach"
   }
 ]

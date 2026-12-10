@@ -1,0 +1,15 @@
+<div class="grid project-grid">
+  {% for project in site.data.research_projects %}
+  <article class="card project-card">
+    <div class="project-themes {{ project.theme }}" aria-label="Research themes">
+      {% for term in project.terms %}<span>{{ term }}</span>{% endfor %}
+    </div>
+    <div class="project-copy">
+      <p class="eyebrow">BBA group research</p>
+      <h3><a href="{{ project.slug | relative_url }}">{{ project.title }}</a></h3>
+      <p>{{ project.summary }}</p>
+      <p class="card-detail">{{ project.finding }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>

@@ -1,33 +1,22 @@
 ---
-title: "About"
+layout: knowledge
+title: "About Karan Dave"
+description: "Karan Dave is an SEO Analyst at SHALIGRAM and a BBA graduate from Indus University."
 permalink: /about/
-layout: single
-author_profile: true
 ---
 
-## My Journey
+<div class="category-head" markdown="1">
+# About Karan Dave
 
-I'm currently a BBA student and SEO Intern at Shaligram Infotech in Ahmedabad. I discovered SEO during my second year of BBA when I realized that traditional business strategy needed a digital counterpart — that's when I started bridging the gap between business management and technical SEO.
+I’m an SEO Analyst in Ahmedabad. I joined SHALIGRAM in March 2026 and hold a BBA from Indus University.
+</div>
 
-## My Approach
+## What I work on
 
-I believe data-driven decisions beat guesswork. Every SEO audit I perform starts with research, not assumptions. I focus on:
-- **Local SEO** for small businesses in Ahmedabad
-- **Consumer behavior analysis** (BBA advantage)
-- **Technical audits** that actually get implemented
+I work across search visibility, on-page SEO, and practical research. My local SEO experience includes Google Business Profile optimization and on-page SEO for Shree Swaminarayan Jewellers. I earned the Ahrefs Marketing Platform certification in August 2026.
 
-## Certifications & Tools
+## What I publish here
 
-- Google Analytics Certified
-- Google Search Console
-- Google Tag Assistant
-- PageSpeed Insights
-- Jekyll & GitHub Pages
+This site collects guides on SEO and search measurement alongside my academic research into electric two-wheeler purchases and AI in marketing.
 
-## What I'm Looking For
-
-I'm actively seeking SEO and Market Research opportunities where I can apply my BBA knowledge and SEO skills to drive real business growth.
-
----
-
-*Based in Ahmedabad. Available for internships and freelance projects.*
+[Explore selected work]({{ '/projects/' | relative_url }}) · [View my current resume](https://karandave-seo.github.io/resume/)

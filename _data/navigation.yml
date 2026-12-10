@@ -3,6 +3,8 @@ main:
     url: /#services
   - title: Solutions
     url: /#solutions
+  - title: Selected work
+    url: /projects/
   - title: Insights
     url: /#insights
   - title: About
