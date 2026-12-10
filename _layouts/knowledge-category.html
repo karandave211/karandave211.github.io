@@ -1,0 +1,34 @@
+---
+layout: knowledge
+---
+{% assign item = site.data.knowledge | where: "slug", page.category_key | first %}
+<p class="back"><a href="{{ '/#services' | relative_url }}">← All categories</a></p>
+<div class="category-head">
+  <p class="eyebrow">{{ item.scope }}</p>
+  <h1>{{ item.name }}</h1>
+  <p class="intro">{{ item.summary }}</p>
+</div>
+<div class="category-grid">
+  <section id="approach">
+    <h2>{{ item.problem }}</h2>
+    <p>{{ item.approach }}</p>
+    <h3>What the work produces</h3>
+    <p>{{ item.deliverable }}</p>
+  </section>
+  <section class="feature">
+    <p class="eyebrow">{{ item.label }}</p>
+    <h2>{{ item.result }}</h2>
+    <p>{{ item.evidence }}</p>
+    <a href="{{ item.link | relative_url }}">{{ item.action }} <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+<section>
+  <h2>Explore another category</h2>
+  <div class="rows">
+    {% for related in site.data.knowledge %}
+      {% unless related.slug == item.slug %}
+      <a href="{{ related.slug | prepend: '/' | append: '/' | relative_url }}">{{ related.name }} <span aria-hidden="true">↗</span></a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
