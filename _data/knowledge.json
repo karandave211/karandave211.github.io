@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "technical-seo",
+    "name": "Technical SEO",
+    "scope": "Crawlability, indexing and page performance",
+    "summary": "Find friction in the way pages load and how search engines discover them.",
+    "problem": "Improve a slow or hard-to-discover website",
+    "approach": "Review load performance, internal links, sitemap coverage and indexability.",
+    "deliverable": "Prioritized audit and a checklist for verifying fixes.",
+    "label": "Published audit",
+    "result": "45 → 85",
+    "evidence": "Mobile PageSpeed score reported in the original portfolio audit.",
+    "link": "/seo/technical%20seo/technical-seo-audit-my-portfolio/",
+    "action": "Read the technical audit"
+  },
+  {
+    "slug": "content-and-keyword-research",
+    "name": "Content and keyword research",
+    "scope": "Search intent, page targeting and internal links",
+    "summary": "Decide what each page should cover and how readers can find related information.",
+    "problem": "Give a service page a clearer search purpose",
+    "approach": "Review search intent, headings and links. Assign each page a specific job.",
+    "deliverable": "Page brief with a target topic, suggested headings and relevant internal links.",
+    "label": "Available resource",
+    "result": "10-step outline",
+    "evidence": "Use the existing playbook to review a page and plan on-page improvements.",
+    "link": "/seo-playbook/",
+    "action": "Open the on-page playbook"
+  },
+  {
+    "slug": "search-analytics",
+    "name": "Search analytics",
+    "scope": "Search Console analysis and reporting",
+    "summary": "Make sense of search visibility by comparing pages, queries and time periods.",
+    "problem": "Find out why impressions and clicks tell different stories",
+    "approach": "Group queries by intent and compare clicks, impressions, CTR and position against a baseline.",
+    "deliverable": "A report explaining what changed, what remains uncertain and what to investigate next.",
+    "label": "Available guide",
+    "result": "Page and query review",
+    "evidence": "/seo/technical%20seo/google-search-console-audit-guide/",
+    "link": "/seo/google%20search%20console/google-search-console-audit-guide/",
+    "action": "Read the Search Console guide"
+  },
+  {
+    "slug": "market-research",
+    "name": "Market research",
+    "scope": "Consumer behavior and local market insights",
+    "summary": "Study what people consider when they compare products or make a purchase.",
+    "problem": "Understand what shapes a customer decision",
+    "approach": "Define the research question, compare sources and document patterns in the responses.",
+    "deliverable": "Findings with the method and limitations alongside them.",
+    "label": "Published finding",
+    "result": "Cost of ownership",
+    "evidence": "The Ahmedabad EV study identifies costs as a key consideration for the people surveyed.",
+    "link": "/market-research-hub/",
+    "action": "Explore the research hub"
+  }
+]

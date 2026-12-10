@@ -1,0 +1,29 @@
+name: Verify Jekyll
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [editorial-solutions-redesign]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - name: Check redesigned pages
+        run: |
+          grep -F 'Practical notes on search and research' _site/index.html
+          grep -F 'Start with a problem' _site/index.html
+          grep -F 'https://karandave-seo.github.io/resume/' _site/resume/index.html
+          for category in technical-seo content-and-keyword-research search-analytics market-research; do
+            grep -F 'What the work produces' "_site/$category/index.html"
+          done

@@ -1,6 +1,6 @@
 title: "Karan Dave | SEO & Market Research Portfolio"
 name: "Karan Dave"
-description: "SEO Intern at Shaligram Infotech | BBA Student"
+description: "SEO, search analytics and market research by Karan Dave"
 read_more: false
 url: "https://karandave211.github.io"
 repository: "karandave211/karandave211.github.io"
@@ -30,7 +30,7 @@ defaults:
 
 author:
   name: "Karan Dave"
-  bio: "SEO Intern at Shaligram Infotech | BBA Student | Market Research Enthusiast"
+  bio: "SEO Analyst at SHALIGRAM | Market Research"
   location: "Ahmedabad"
   links:
     - label: "LinkedIn"

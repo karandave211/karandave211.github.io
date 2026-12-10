@@ -1,14 +1,11 @@
 main:
-  - title: "About"
-    url: "/about/"
-  - title: "Projects"
-    url: "/projects/"
-  - title: "Categories"
-    url: "/categories/"
-  - title: "Resume"
-    url: "/resume/"
-  - title: "Contact"
-    url: "/contact/"
-  - title: "Research Hub"
-    url: "/market-research-hub/"
- 
+  - title: Services
+    url: /#services
+  - title: Solutions
+    url: /#solutions
+  - title: Insights
+    url: /#insights
+  - title: About
+    url: /about/
+  - title: Current resume
+    url: https://karandave-seo.github.io/resume/

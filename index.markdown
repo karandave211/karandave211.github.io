@@ -1,68 +1,65 @@
 ---
-layout: single
-title: ""
-author_profile: true
+layout: knowledge
+title: SEO and research
+description: Practical approaches to technical SEO, content, search analytics and market research by Karan Dave.
 permalink: /
 ---
-
-# Karan Dave
-## Digital Strategist & SEO Specialist
-
-I am a BBA student and SEO Intern at Shaligram Infotech with a passion for data-driven growth. I specialize in bridging the gap between business management and technical digital execution.
-
----
-
-## 🛠 What I Do
-
-**Search Engine Optimization:** Improving site visibility through technical audits, keyword research, and on-page optimization.
-
-**Business Analysis:** Using my BBA background to analyze market trends and consumer behavior.
-
-**Market Research:** Deep-diving into emerging sectors, like my recent study on the Electric Vehicle (EV) segment in Ahmedabad.
-
----
-
-<div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; padding: 1rem; background: #f8f9fa; border-radius: 8px; text-align: center;">
-  <div style="flex: 1; min-width: 120px;">
-    <div style="font-size: 2rem; font-weight: bold; color: #3498db;">2+</div>
-    <div style="font-size: 0.85rem; color: #555;">Case Studies</div>
+<div class="hero">
+  <div>
+    <h1>Practical notes on search and research</h1>
+    <p class="intro">Audits, guides and market research from Karan Dave, SEO analyst in Ahmedabad.</p>
+    <a class="button" href="#solutions">Explore solutions</a>
   </div>
-  <div style="flex: 1; min-width: 120px;">
-    <div style="font-size: 2rem; font-weight: bold; color: #3498db;">150%</div>
-    <div style="font-size: 0.85rem; color: #555;">Avg. Traffic Lift</div>
-  </div>
-  <div style="flex: 1; min-width: 120px;">
-    <div style="font-size: 2rem; font-weight: bold; color: #3498db;">25+</div>
-    <div style="font-size: 0.85rem; color: #555;">Keywords on Page 1</div>
-  </div>
+  <aside class="feature" aria-label="Featured research">
+    <p class="eyebrow">Featured research</p>
+    <h2>Why Ahmedabad riders consider electric two-wheelers</h2>
+    <p>Explore what the survey found about costs and battery range.</p>
+    <a href="{{ '/market%20research/consumer%20behavior/ev-adoption-ahmedabad-consumer-factors/' | relative_url }}">Read the EV study ↗</a>
+  </aside>
 </div>
 
-<p style="text-align: center; margin: -1rem 0 1rem 0;">
-  📘 <a href="/seo-playbook/" style="color: #3498db; font-weight: bold;">View my SEO On‑Page Checklist (Playbook)</a>
-</p>
+<section id="solutions">
+  <h2>Start with a problem</h2>
+  <p class="section-intro">Choose what you’re trying to improve to see the approach and what it can produce.</p>
+  <div class="rows">
+    {% for item in site.data.knowledge %}
+    <a href="{{ item.slug | prepend: '/' | append: '/#approach' | relative_url }}">
+      <span>{{ item.problem }}<small>{{ item.name }}</small></span><span aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 
----
+<section id="services">
+  <h2>Services</h2>
+  <p class="section-intro">Explore what each area covers, what a review produces and an example you can read.</p>
+  <div class="grid">
+    {% for item in site.data.knowledge %}
+    <article class="card">
+      <h3><a href="{{ item.slug | prepend: '/' | append: '/' | relative_url }}">{{ item.name }}</a></h3>
+      <p>{{ item.summary }}</p>
+      <p class="card-detail">{{ item.deliverable }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-## 📈 Featured Project: The Ahmedabad EV Study
-
-I recently conducted a comprehensive research project titled:
-
-*"Factors influencing consumer purchase of electric vehicles in the two-wheeler segment in Ahmedabad."*
-
-**Key Takeaway:** My research identified that while environmental impact is a plus, after-sales service reliability and battery life transparency are the true keys to converting petrol-bike loyalists in Gujarat.
-
----
-
-## ☕ Beyond the Data
-
-When I'm not auditing sites or studying, you'll find me:
-
-- Riding my Bike through the streets of Ahmedabad
-- Analyzing local businesses (ask me about my latest SEO Audit!)
-- Cheering for RCB and following the latest from Cricket
-
----
-
-<div style="text-align: center; margin: 2rem 0;">
-  <a href="/projects/" style="display: inline-block; background-color: #3498db; color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem;">📂 View My Projects</a>
-</div>
+<section id="insights">
+  <h2>Published outcomes and resources</h2>
+  <div class="grid">
+    <article class="card">
+      <p class="eyebrow">Published guide</p>
+      <h3>Contact page SEO and UX</h3>
+      <p>Review how a contact page helps visitors find the information they need and get in touch.</p>
+      <a href="{{ '/seo/user%20experience/optimise-contact-page-seo-ux/' | relative_url }}">Read the contact page guide</a>
+    </article>
+    {% for item in site.data.knowledge %}
+    <article class="card">
+      <p class="eyebrow">{{ item.label }}</p>
+      <h3>{{ item.result }}</h3>
+      <p>{{ item.evidence }}</p>
+      <a href="{{ item.link | relative_url }}">{{ item.action }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
