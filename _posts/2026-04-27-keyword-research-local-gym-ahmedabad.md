@@ -58,7 +58,7 @@ I entered the 45 keywords and focused on:
 - **Competition** – low or medium
 - **Commercial intent** – terms like "join gym", "fees", "personal trainer"
 
-To spot seasonal and rising trends, I also rely on [Google Trends for local keyword research](/market-research/google-trends-local-keyword-research/).
+To spot seasonal and rising trends, I also rely on [Google Trends for local keyword research](/seo/keyword%20research/google-trends-local-keyword-research/).
 
 ---
 
