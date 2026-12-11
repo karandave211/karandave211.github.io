@@ -10,6 +10,8 @@ tags:
   - Internship Tips
   - BBA
 excerpt: "Real interview questions from my first SEO internship interview, plus my honest answers and preparation strategies. Useful for any student applying for digital marketing roles."
+layout: article
+permalink: "/career/internship/first-seo-internship-interview-questions/"
 ---
 
 When I applied for my SEO internship at Shaligram Infotech, I was nervous – I had theoretical knowledge from my BBA but very little hands‑on experience. The interview turned out to be less scary than I expected, mostly because I prepared systematically.

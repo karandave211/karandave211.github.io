@@ -11,6 +11,8 @@ tags:
   - SEO Strategy
   - BBA
 excerpt: "A candid look back at building my portfolio – mistakes I made, things I’d change, and advice for other students starting their own."
+layout: article
+permalink: "/career/seo/what-i-would-do-differently-seo-portfolio/"
 ---
 
 Building this portfolio has been one of the most valuable learning experiences of my BBA journey. I went from zero knowledge of GitHub and Jekyll to a fully functional, SEO‑optimised site with case studies, research articles, and a custom domain (still on the list). But looking back, there are several things I would do differently.

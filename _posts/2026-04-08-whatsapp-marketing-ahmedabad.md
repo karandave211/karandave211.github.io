@@ -2,7 +2,6 @@
 title: "WhatsApp Marketing: Why It’s a Goldmine for Ahmedabad Small Businesses"
 date: 2026-04-08
 schema: Article
-layout: single
 excerpt: "Practical strategies for using WhatsApp Business API, broadcast lists, and automated replies – with local examples."
 categories:
   - Digital Strategy
@@ -10,6 +9,10 @@ tags:
   - WhatsApp Marketing
   - Local Business
   - Ahmedabad
+layout: article
+permalink: "/digital strategy/whatsapp-marketing-ahmedabad/"
+redirect_from:
+  - "/digital strategy/2026/04/08/whatsapp-marketing-ahmedabad.html"
 ---
 
 Think about the first app you open when you wake up. For most of us here in Ahmedabad, it isn't Instagram or LinkedIn—it’s WhatsApp. 

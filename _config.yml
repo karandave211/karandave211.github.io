@@ -1,67 +1,28 @@
-title: "Karan Dave | SEO & Market Research Portfolio"
-name: "Karan Dave"
-description: "SEO, search analytics and market research by Karan Dave"
-read_more: false
-url: "https://karandave211.github.io"
-repository: "karandave211/karandave211.github.io"
+title: Karan Dave — Search and marketing intelligence
+description: 'SEO, search intelligence, marketing analytics and consumer research:
+  an independent professional perspective.'
+url: https://karandave211.github.io
+baseurl: ''
 permalink: /:categories/:title/
-
-analytics:
-  provider: "google-gtag"
-  google:
-    tracking_id: "G-39Y9E5YXQ9"
-    anonymize_ip: false
-
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: false
-      share: true
-      related: true          # Enable related posts section
-      related_max: 3         # Show up to 3 related posts (optional)
-      show_date: true
-      sidebar:
-        nav: "docs"
-
-author:
-  name: "Karan Dave"
-  bio: "SEO Analyst at SHALIGRAM | Market Research"
-  location: "Ahmedabad"
-  links:
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/karan-dave-984a883a8"
-
-main:
-  - title: "About"
-    url: "/about/"
-  - title: "Projects"
-    url: "/projects/"
-  - title: "Resume"
-    url: "/resume/"
-  - title: "Contact"
-    url: "/contact/"
-
 plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-  - jekyll-include-cache
-
-remote_theme: "mmistakes/minimal-mistakes@4.24.0"
-
+- jekyll-sitemap
+- jekyll-redirect-from
+defaults:
+- scope:
+    path: googlec040b5967763b4f0.html
+  values:
+    sitemap: false
+- scope:
+    path: ''
+    type: posts
+  values:
+    layout: article
 exclude:
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - vendor
-
-breadcrumbs: true
-search: false
+- Gemfile
+- Gemfile.lock
+- README.md
+- scripts
+- vendor
+- node_modules
+- _legacy_hold
+- seo-preservation-inventory.md

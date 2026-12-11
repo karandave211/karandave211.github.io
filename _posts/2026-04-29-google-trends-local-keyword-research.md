@@ -10,6 +10,8 @@ tags:
   - Local SEO
   - Ahmedabad
 excerpt: "A practical, step‑by‑step guide to using Google Trends for finding seasonal, local, and rising keywords – with a real Ahmedabad example."
+layout: article
+permalink: "/seo/keyword research/google-trends-local-keyword-research/"
 ---
 
 Most keyword research tutorials focus on search volume. But volume doesn’t tell you if interest is growing, seasonal, or fading. That’s where Google Trends comes in.

@@ -9,6 +9,10 @@ tags:
   - Justdial
   - Link Building
 excerpt: "A step-by-step account of how I earned my portfolio's first backlink using a free Justdial business listing – and how you can too."
+layout: article
+permalink: "/seo/off-page seo/first-backlink-justdial/"
+redirect_from:
+  - "/seo/first-backlink-justdial/"
 ---
 
 Until last week, my portfolio had zero external backlinks. It was technically sound, full of case studies, and optimised for on‑page SEO. But Google’s “Links” report in Search Console was empty.

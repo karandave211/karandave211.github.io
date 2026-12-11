@@ -10,6 +10,8 @@ tags:
   - SEO Audit
   - Beginner Guide
 excerpt: "Learn how to use Google Search Console to find indexing issues, track keywords, and measure SEO performance – step by step, with screenshots (simulated)."
+layout: article
+permalink: "/seo/technical seo/google-search-console-audit-guide/"
 ---
 
 Google Search Console (GSC) is the most powerful free SEO tool – yet many interns and small business owners only scratch the surface. This guide walks you through a 5‑step audit that you can complete in under 30 minutes.
