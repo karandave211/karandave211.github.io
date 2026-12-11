@@ -9,6 +9,10 @@ plugins:
 - jekyll-redirect-from
 defaults:
 - scope:
+    path: googlec040b5967763b4f0.html
+  values:
+    sitemap: false
+- scope:
     path: ''
     type: posts
   values:
