@@ -12,9 +12,14 @@ class Scan(HTMLParser):
 def parse(p):s=Scan();s.feed(p.read_text(encoding='utf8'));return s.tags
 def dest(url):
  path=unquote(urlsplit(url).path);p=root/path.lstrip('/');return p/'index.html' if path.endswith('/') else p
-required=['/','/services/','/solutions/','/about/','/contact/','/projects/','/insights/','/resume/','/seo/off-page%20seo/first-backlink-justdial/','/career/internship/bba-guide-digital-marketing-internships/','/marketing/2026/04/08/ai-in-modern-marketing.html','/seo/user%20experience/optimise-contact-page-seo-ux/','/seo/technical%20seo/google-search-console-audit-guide/']
+required=['/','/services/','/solutions/','/about/','/contact/','/projects/','/resume/','/seo/off-page%20seo/first-backlink-justdial/','/career/internship/bba-guide-digital-marketing-internships/','/marketing/2026/04/08/ai-in-modern-marketing.html','/seo/user%20experience/optimise-contact-page-seo-ux/','/seo/technical%20seo/google-search-console-audit-guide/']
 for u in required:
  if not dest(u).is_file():errors.append('Missing route '+u)
+if dest('/insights/').exists():errors.append('Unpublished insights placeholder must not be built')
+if dest('/projects/').is_file():
+ tags=parse(dest('/projects/')); target='https://karandave-seo.github.io/#research'
+ if not any(t=='meta' and a.get('http-equiv','').lower()=='refresh' and a.get('content')=='0; url='+target for t,a in tags):errors.append('Projects redirect missing or incorrect')
+ if not any(t=='a' and a.get('href')==target for t,a in tags):errors.append('Projects redirect fallback missing')
 for n in ['robots.txt','googlec040b5967763b4f0.html','BingSiteAuth.xml','404.html']:
  if not (root/n).is_file():errors.append('Missing '+n)
 try:
@@ -25,6 +30,7 @@ try:
   tags=parse(p);canonical=[a.get('href') for t,a in tags if t=='link' and a.get('rel')=='canonical'];noindex=any(t=='meta' and a.get('name')=='robots' and 'noindex' in a.get('content','') for t,a in tags);redirect=any(t=='meta' and a.get('http-equiv','').lower()=='refresh' for t,a in tags)
   if noindex or redirect or len(canonical)!=1 or unquote(canonical[0])!=unquote(u):errors.append('Sitemap URL not indexable canonical '+u)
   if len(canonical)==1 and not noindex and not redirect:errors.extend(validate_schema(p.read_text(encoding='utf8'),canonical[0]))
+ if domain+'/projects/' in locs or domain+'/insights/' in locs:errors.append('Unpublished or redirect URL in sitemap')
  for u in ['/', '/services/', '/solutions/', '/about/', '/contact/']:
   if domain+u not in locs:errors.append('Missing sitemap route '+u)
 except Exception as e:errors.append('Sitemap parse/validation: '+str(e))
@@ -34,6 +40,9 @@ for p in [root/'index.html',*root.glob('services/**/index.html'),*root.glob('sol
  if sum(t=='h1' for t,a in tags)!=1:errors.append('Expected one H1: '+str(p))
  for t,a in tags:
   u=a.get('href') if t in ['a','link'] else a.get('src') if t=='script' else None
+  if t in ['a','link','script','img','form']:
+   attr={'a':'href','link':'href','script':'src','img':'src','form':'action'}[t]
+   if attr in a and (not (a[attr] or '').strip() or (a[attr] or '').strip() in ['#','javascript:void(0)']):errors.append('Blank URL '+str(p)+': '+attr)
   if u and u.startswith('/') and not u.startswith('//') and not dest(u).is_file():errors.append('Broken link '+str(p)+': '+u)
 if errors:print('\n'.join(errors));sys.exit(1)
 print('Build validation passed:',len(locs),'canonical sitemap URLs')
