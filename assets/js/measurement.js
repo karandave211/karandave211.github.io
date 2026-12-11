@@ -6,7 +6,7 @@
   };
   const services = ['search-engine-optimization', 'search-intelligence-and-strategy', 'marketing-analytics', 'market-and-consumer-research'];
   const solutions = ['organic-search-discoverability', 'crawlability-and-indexing', 'b2b-service-page-visibility', 'local-business-discoverability', 'content-architecture', 'marketing-performance-measurement', 'consumer-and-market-understanding'];
-  const selectSolution = i => { if (Number.isInteger(i) && i >= 0 && i < solutions.length) send('solution_select', { solution_type: solutions[i] }); };
+  const selectSolution = i => { if (Number.isInteger(i) && i >= 0 && i < solutions.length) send('select_solution', { solution_type: solutions[i] }); };
   document.addEventListener('click', e => {
     if (!e.isTrusted || !(e.target instanceof Element)) return;
     const summary = e.target.closest('summary');
@@ -14,7 +14,7 @@
       const detail = summary.closest('details.svc-disclosure');
       if (detail && !detail.open) {
         const i = [...document.querySelectorAll('details.svc-disclosure')].indexOf(detail);
-        if (services[i]) send('service_expand', { service_type: services[i] });
+        if (services[i]) send('view_service', { service_type: services[i] });
       }
       return;
     }
@@ -26,11 +26,11 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    if (href.startsWith('mailto:')) { send('email_contact_click'); return; }
+    if (href.startsWith('mailto:')) { send('click_email'); return; }
     const service = services.find(s => href === '/services/' + s + '/');
-    if (service && a.matches('.svc-link')) send('service_cta_click', { service_type: service });
+    if (service && a.matches('.svc-link')) send('explore_service', { service_type: service });
     const solution = solutions.find(s => href === '/solutions/' + s + '/');
-    if (solution && a.matches('.sol-link')) send('solution_cta_click', { solution_type: solution });
+    if (solution && a.matches('.sol-link')) send('explore_solution', { solution_type: solution });
   }, true);
   document.addEventListener('keydown', e => {
     if (!e.isTrusted || !(e.target instanceof Element)) return;
