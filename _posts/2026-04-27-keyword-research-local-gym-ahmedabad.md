@@ -9,6 +9,8 @@ tags:
   - Keyword Research
   - Local SEO
 excerpt: "Step‑by‑step keyword research for a local gym using free tools. Includes 5 target keywords and search volume data."
+layout: article
+permalink: "/seo/keyword research/keyword-research-local-gym-ahmedabad/"
 ---
 
 ## The Challenge

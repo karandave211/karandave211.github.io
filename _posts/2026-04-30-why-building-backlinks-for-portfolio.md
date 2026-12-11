@@ -10,6 +10,8 @@ tags:
   - Link Building
   - Portfolio Growth
 excerpt: "A short reflection on why backlinks matter for a portfolio site, how I'm approaching link building, and what you can do to start earning your first backlinks."
+layout: article
+permalink: "/seo/off-page seo/why-building-backlinks-for-portfolio/"
 ---
 
 After months of optimising on‑page SEO – titles, meta descriptions, internal links, schema – my portfolio was technically sound. But one thing was missing: **backlinks**.

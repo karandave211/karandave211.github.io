@@ -11,6 +11,8 @@ tags:
   - Ranking
   - SEO Strategy
 excerpt: "A practical 30‑day plan to take a local business from page 5 to page 1 using free tools and local SEO tactics. No fluff, just steps."
+layout: article
+permalink: "/seo/local seo/how-to-rank-local-business-30-days/"
 ---
 
 Ranking a local business on Google’s first page in 30 days is ambitious but achievable – if you focus only on low‑competition, high‑intent local keywords and execute the right actions in the right order.

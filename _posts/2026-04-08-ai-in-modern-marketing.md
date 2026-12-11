@@ -2,7 +2,6 @@
 title: "AI in Marketing: How It’s Changing Consumer Behavior (+3 Examples)"
 date: 2026-04-08
 schema: Article
-layout: single
 excerpt: "How is AI reshaping digital marketing? See three real applications – hyper‑personalization, predictive analytics, and customer experience. Read the perspective of a digital strategist."
 categories:
   - Marketing
@@ -10,6 +9,10 @@ tags:
   - AI
   - Digital Strategy
   - BBA
+layout: article
+permalink: "/marketing/ai-in-modern-marketing/"
+redirect_from:
+  - "/marketing/2026/04/08/ai-in-modern-marketing.html"
 ---
 
 In the fast-evolving landscape of digital marketing, Artificial Intelligence (AI) is no longer a futuristic concept—it is the engine driving today's most successful campaigns. As a BBA student focusing on digital strategy, I have observed how AI is moving beyond simple automation to become a core part of consumer engagement.

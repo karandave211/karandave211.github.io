@@ -10,6 +10,8 @@ tags:
   - Contact Page
   - UX Design
 excerpt: "A step‑by‑step guide to turning your contact page into a conversion engine – with SEO benefits, schema markup, and practical design tips."
+layout: article
+permalink: "/seo/user experience/optimise-contact-page-seo-ux/"
 ---
 
 Most websites treat the contact page as an afterthought: a simple form, an email address, maybe a phone number. That’s a huge missed opportunity.

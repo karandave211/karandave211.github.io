@@ -11,6 +11,8 @@ tags:
   - EV
   - BBA Research
 excerpt: "A practical guide to using Google Alerts for free, real‑time market research – with a real example from my EV adoption study in Ahmedabad."
+layout: article
+permalink: "/market research/seo tools/google-alerts-market-research-ev-study/"
 ---
 
 When I started my research on electric two‑wheeler adoption in Ahmedabad, I had no budget for expensive tools like SEMrush or Brand24. I used a completely free alternative: **Google Alerts**.

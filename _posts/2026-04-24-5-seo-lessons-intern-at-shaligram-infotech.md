@@ -9,6 +9,8 @@ tags:
   - SEO Strategy
   - Professional Development
 excerpt: "Real‑world SEO lessons from my internship – from technical audits to local SEO wins. Click to see the data and results."
+layout: article
+permalink: "/seo/internship/5-seo-lessons-intern-at-shaligram-infotech/"
 ---
 
 During my internship at Shaligram Infotech in Ahmedabad, I moved beyond theoretical SEO concepts and into practical execution. Working on client accounts, conducting technical audits, and measuring tangible results taught me lessons that no classroom could fully convey. Below are the five most impactful takeaways from my experience.
