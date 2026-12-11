@@ -68,7 +68,7 @@ Initially, I approached SEO as a solitary technical exercise. The most successfu
 
 **Professional practice:** Instead of delivering raw audit reports, I now present prioritized action plans with clear effort estimates (High / Medium / Low) and expected impact.
 
-Dealing with client objections is a recurring theme – read my take on [why local businesses ignore SEO](/seo/why-local-businesses-ignore-seo-ahmedabad/) and how to persuade them.
+When discussing SEO priorities, explain the evidence behind the proposed improvement and the limitations of any forecast.
 
 ---
 
