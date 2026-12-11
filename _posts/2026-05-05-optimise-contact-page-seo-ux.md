@@ -46,7 +46,7 @@ Structured data tells Google exactly what your business is, where it’s located
 
 Here’s a minimal `LocalBusiness` schema for a freelancer / small business. Add this to your contact page’s `<head>` or use a plugin.
 
-```json
+```html
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,3 +65,4 @@ Here’s a minimal `LocalBusiness` schema for a freelancer / small business. Add
   "priceRange": "₹₹"
 }
 </script>
+```

@@ -1,0 +1,59 @@
+{% unless page.noindex %}
+{% assign schema_url = page.url | absolute_url | replace: ' ', '%20' %}
+{% assign schema_page_id = schema_url | append: '#webpage' %}
+{% assign schema_person_id = 'https://karandave-seo.github.io/#person' %}
+{% assign schema_site_id = 'https://karandave211.github.io/#website' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ schema_site_id | jsonify }},
+      "url": "https://karandave211.github.io/",
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "en",
+      "publisher": {"@id": {{ schema_person_id | jsonify }}}
+    },
+    {
+      "@type": "Person",
+      "@id": {{ schema_person_id | jsonify }},
+      "name": "Karan Dave",
+      "url": "https://karandave-seo.github.io/"
+      {% if page.url == '/about/' %}
+      ,"jobTitle": "SEO Analyst",
+      "sameAs": ["https://www.linkedin.com/in/karandave-seo"],
+      "worksFor": {"@type": "Organization", "name": "SHALIGRAM", "url": "https://www.shaligram.io/"},
+      "alumniOf": {"@type": "EducationalOrganization", "name": "Indus University"}
+      {% endif %}
+    },
+    {
+      "@type": {% if page.url == '/about/' %}"ProfilePage"{% elsif page.url == '/contact/' %}"ContactPage"{% elsif page.url == '/services/' or page.url == '/solutions/' %}"CollectionPage"{% else %}"WebPage"{% endif %},
+      "@id": {{ schema_page_id | jsonify }},
+      "url": {{ schema_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": {"@id": {{ schema_site_id | jsonify }}}
+      {% if page.url == '/about/' %}
+      ,"mainEntity": {"@id": {{ schema_person_id | jsonify }}}
+      {% elsif page.layout == 'article' %}
+      ,"mainEntity": {"@id": {{ schema_url | append: '#article' | jsonify }}}
+      {% endif %}
+    }
+    {% if page.layout == 'article' %}
+    ,{
+      "@type": "Article",
+      "@id": {{ schema_url | append: '#article' | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "url": {{ schema_url | jsonify }},
+      "datePublished": {{ page.date | date: '%Y-%m-%d' | jsonify }},
+      "inLanguage": "en",
+      "author": {"@id": {{ schema_person_id | jsonify }}},
+      "publisher": {"@id": {{ schema_person_id | jsonify }}},
+      "mainEntityOfPage": {"@id": {{ schema_page_id | jsonify }}}
+    }
+    {% endif %}
+  ]
+}
+</script>
+{% endunless %}

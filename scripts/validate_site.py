@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree as ET
 from html.parser import HTMLParser
+from validate_schema import validate_schema
 root=Path(sys.argv[1]); domain='https://karandave211.github.io'; errors=[]
 class Scan(HTMLParser):
  def __init__(self):super().__init__();self.tags=[]
@@ -23,6 +24,7 @@ try:
   if not u.startswith(domain+'/') or not p.is_file():errors.append('Invalid sitemap URL '+u);continue
   tags=parse(p);canonical=[a.get('href') for t,a in tags if t=='link' and a.get('rel')=='canonical'];noindex=any(t=='meta' and a.get('name')=='robots' and 'noindex' in a.get('content','') for t,a in tags);redirect=any(t=='meta' and a.get('http-equiv','').lower()=='refresh' for t,a in tags)
   if noindex or redirect or len(canonical)!=1 or unquote(canonical[0])!=unquote(u):errors.append('Sitemap URL not indexable canonical '+u)
+  if len(canonical)==1 and not noindex and not redirect:errors.extend(validate_schema(p.read_text(encoding='utf8'),canonical[0]))
  for u in ['/', '/services/', '/solutions/', '/about/', '/contact/']:
   if domain+u not in locs:errors.append('Missing sitemap route '+u)
 except Exception as e:errors.append('Sitemap parse/validation: '+str(e))
