@@ -26,6 +26,7 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
+    if (href === '/insights/' || href.startsWith('/insights/#')) { send('explore_insights'); return; }
     if (href.startsWith('mailto:')) { send('click_email'); return; }
     const service = services.find(s => href === '/services/' + s + '/');
     if (service && a.matches('.svc-link')) send('explore_service', { service_type: service });

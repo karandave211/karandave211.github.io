@@ -28,7 +28,7 @@
       {% endif %}
     },
     {
-      "@type": {% if page.url == '/about/' %}"ProfilePage"{% elsif page.url == '/contact/' %}"ContactPage"{% elsif page.url == '/services/' or page.url == '/solutions/' %}"CollectionPage"{% else %}"WebPage"{% endif %},
+      "@type": {% if page.url == '/about/' %}"ProfilePage"{% elsif page.url == '/contact/' %}"ContactPage"{% elsif page.url == '/services/' or page.url == '/solutions/' or page.url == '/insights/' %}"CollectionPage"{% else %}"WebPage"{% endif %},
       "@id": {{ schema_page_id | jsonify }},
       "url": {{ schema_url | jsonify }},
       "name": {{ page.title | jsonify }},
