@@ -12,7 +12,7 @@ class Scan(HTMLParser):
 def parse(p):s=Scan();s.feed(p.read_text(encoding='utf8'));return s.tags
 def dest(url):
  path=unquote(urlsplit(url).path);p=root/path.lstrip('/');return p/'index.html' if path.endswith('/') else p
-required=['/','/insights/','/services/','/solutions/','/about/','/contact/','/projects/','/resume/','/seo/off-page%20seo/first-backlink-justdial/','/career/internship/bba-guide-digital-marketing-internships/','/marketing/2026/04/08/ai-in-modern-marketing.html','/seo/user%20experience/optimise-contact-page-seo-ux/','/seo/technical%20seo/google-search-console-audit-guide/']
+required=['/','/insights/website-rebuild/','/insights/design-specification-experiment/','/insights/','/services/','/solutions/','/about/','/contact/','/projects/','/resume/','/seo/off-page%20seo/first-backlink-justdial/','/career/internship/bba-guide-digital-marketing-internships/','/marketing/2026/04/08/ai-in-modern-marketing.html','/seo/user%20experience/optimise-contact-page-seo-ux/','/seo/technical%20seo/google-search-console-audit-guide/']
 for u in required:
  if not dest(u).is_file():errors.append('Missing route '+u)
 if dest('/projects/').is_file():
@@ -33,7 +33,7 @@ try:
  for u in ['/', '/insights/', '/services/', '/solutions/', '/about/', '/contact/']:
   if domain+u not in locs:errors.append('Missing sitemap route '+u)
 except Exception as e:errors.append('Sitemap parse/validation: '+str(e))
-for p in [root/'index.html',root/'insights/index.html',*root.glob('services/**/index.html'),*root.glob('solutions/**/index.html'),root/'about/index.html',root/'contact/index.html']:
+for p in [root/'index.html',*root.glob('insights/**/index.html'),*root.glob('services/**/index.html'),*root.glob('solutions/**/index.html'),root/'about/index.html',root/'contact/index.html']:
  if not p.is_file():continue
  tags=parse(p)
  if sum(t=='h1' for t,a in tags)!=1:errors.append('Expected one H1: '+str(p))
