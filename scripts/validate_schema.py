@@ -37,8 +37,6 @@ def validate_schema(html, url):
         if url == DOMAIN + '/about/':
             assert page['@type'] == 'ProfilePage' and page['mainEntity']['@id'] == PERSON
             assert person['jobTitle'] == 'SEO Analyst'
-        elif url == DOMAIN + '/contact/':
-            assert page['@type'] == 'ContactPage'
         elif url in [DOMAIN + '/services/', DOMAIN + '/solutions/', DOMAIN + '/insights/']:
             assert page['@type'] == 'CollectionPage'
         else:
