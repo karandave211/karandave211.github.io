@@ -20,7 +20,7 @@ if dest('/projects/').is_file():
  if not any(t=='meta' and a.get('http-equiv','').lower()=='refresh' and a.get('content')=='0; url='+target for t,a in tags):errors.append('Projects redirect missing or incorrect')
  if not any(t=='a' and a.get('href')==target for t,a in tags):errors.append('Projects redirect fallback missing')
 # Retired contact form/confirmation pages remain discoverable only as redirect fallbacks.
-contact_target='''+repr(linkedin)+'''
+contact_target='https://www.linkedin.com/in/karandave-seo'
 for route in ['/contact/', '/thank-you/']:
  if not dest(route).is_file():errors.append('Missing retired route redirect '+route);continue
  tags=parse(dest(route))
