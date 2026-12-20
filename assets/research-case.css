@@ -1,0 +1,48 @@
+.research-case{--rc-ink:#182238;--rc-text:#526075;--rc-line:#d6deeb;--rc-bg:#f3f5fa;--rc-card:#fff;--rc-accent:#3454c9;--rc-tint:#e0e7fb;background:var(--rc-bg);color:var(--rc-ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:50px}
+.research-case.rc-ev{--rc-ink:#233930;--rc-text:#55665b;--rc-line:#d7ded2;--rc-bg:#f5f5ee;--rc-card:#fefdf8;--rc-accent:#45694e;--rc-tint:#e1ebdf}
+.research-case *{box-sizing:border-box}
+.research-case .rc-wrap{width:min(1190px,calc(100% - 80px));margin:0 auto}
+.research-case .rc-back{display:inline-block;font-size:13px;text-decoration:underline;text-underline-offset:4px;color:var(--rc-text);padding:26px 0}
+.research-case .rc-hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:44px;padding:12px 0 42px}
+.research-case .rc-hero h1{max-width:none;font:400 clamp(43px,5.4vw,72px)/1.04 Georgia,serif;letter-spacing:-.055em;margin:17px 0 21px}
+.research-case .rc-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--rc-accent)}
+.research-case .rc-lede{font-size:18px;line-height:1.65;color:var(--rc-text);margin:0}
+.research-case .rc-credit{margin:24px 0 0;color:var(--rc-text);font-size:13px;line-height:1.65}
+.research-case .rc-art{margin:0;position:relative;overflow:hidden;border-radius:18px;background:var(--rc-tint)}
+.research-case .rc-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.research-case .rc-art figcaption{font-size:11px;color:var(--rc-text);padding:12px 15px}
+.research-case .rc-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rc-line);margin-bottom:40px}
+.research-case .rc-overview>div{padding:20px;border-right:1px solid var(--rc-line)}
+.research-case .rc-overview>div:first-child{padding-left:0}.research-case .rc-overview>div:last-child{border:0}
+.research-case .rc-overview dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--rc-text);margin-bottom:7px}.research-case .rc-overview dd{margin:0;font-size:14px;font-weight:700}
+.research-case .rc-body{display:grid;grid-template-columns:205px minmax(0,1fr);gap:42px}
+.research-case .rc-toc{align-self:start;position:sticky;top:105px;padding:20px;border:1px solid var(--rc-line);background:var(--rc-card);border-radius:12px}
+.research-case .rc-toc strong{display:block;margin-bottom:10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--rc-text)}
+.research-case .rc-toc a{display:block;padding:11px 0;border-top:1px solid var(--rc-line);font-size:13px}
+.research-case .rc-toc a:hover{text-decoration:underline;text-underline-offset:4px}
+.research-case .rc-sections{display:grid;gap:20px;min-width:0}
+.research-case .rc-panel{background:var(--rc-card);border:1px solid var(--rc-line);padding:clamp(23px,3vw,38px);border-radius:15px;scroll-margin-top:120px}
+.research-case .rc-panel h2{font:400 clamp(27px,3.2vw,40px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 15px}
+.research-case .rc-panel h3{font-size:17px;line-height:1.3;margin:0 0 8px}
+.research-case .rc-panel p,.research-case .rc-panel li{color:var(--rc-text);font-size:15px;line-height:1.72;margin:0 0 12px}
+.research-case .rc-panel :is(p,li):last-child{margin-bottom:0}
+.research-case .rc-panel ul,.research-case .rc-panel ol{padding-left:22px;margin:12px 0 0}
+.research-case .rc-panel a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.research-case .rc-callout{border-left:4px solid var(--rc-accent);padding:16px 19px;background:var(--rc-tint);font-size:15px;line-height:1.7;margin:20px 0 0}
+.research-case .rc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.research-case .rc-card{border:1px solid var(--rc-line);border-radius:10px;background:var(--rc-bg);padding:18px;transition:transform .3s,border-color .3s}
+.research-case .rc-card:hover{transform:translateY(-3px);border-color:var(--rc-accent)}
+.research-case .rc-card p{font-size:14px;margin:0}
+.research-case .rc-comparison{width:100%;border-collapse:collapse;margin-top:19px;font-size:14px;color:var(--rc-ink)}
+.research-case .rc-comparison th,.research-case .rc-comparison td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--rc-line);overflow-wrap:anywhere}
+.research-case .rc-comparison th{background:var(--rc-tint);font-size:12px;font-weight:700}
+.research-case .rc-comparison caption{text-align:left;padding:0 0 10px;font-size:12px;color:var(--rc-text)}
+.research-case .rc-table-scroll{overflow:auto}
+.research-case .rc-end{margin:38px 0 0;padding:30px;border-radius:13px;background:var(--rc-tint);display:flex;justify-content:space-between;gap:18px;align-items:center}
+.research-case .rc-end h2{margin:0 0 8px;font:400 29px Georgia,serif;letter-spacing:-.04em}
+.research-case .rc-end p{font-size:14px;color:var(--rc-text);margin:0}
+.research-case .rc-btn{display:inline-flex;padding:13px 16px;border-radius:7px;background:var(--rc-accent);color:#fff;font-size:13px;font-weight:700;flex:none}
+.research-case a:focus-visible{outline:3px solid #cd8d20;outline-offset:4px}
+@media(max-width:850px){.research-case .rc-wrap{width:calc(100% - 48px)}.research-case .rc-body{grid-template-columns:160px minmax(0,1fr);gap:24px}.research-case .rc-hero{gap:24px}}
+@media(max-width:640px){.research-case .rc-wrap{width:calc(100% - 32px)}.research-case .rc-hero,.research-case .rc-body,.research-case .rc-overview,.research-case .rc-cards{grid-template-columns:1fr;gap:18px}.research-case .rc-hero h1{font-size:clamp(40px,10vw,57px)}.research-case .rc-lede{font-size:16px}.research-case .rc-overview{gap:0}.research-case .rc-overview>div,.research-case .rc-overview>div:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--rc-line)}.research-case .rc-toc{position:static;display:flex;flex-wrap:wrap;gap:12px}.research-case .rc-toc strong{width:100%;margin:0}.research-case .rc-toc a{padding:5px 0;border:0}.research-case .rc-end{display:block;padding:22px}.research-case .rc-btn{margin-top:14px}.research-case .rc-comparison{font-size:12px}.research-case .rc-comparison th,.research-case .rc-comparison td{padding:9px}}
+@media(prefers-reduced-motion:reduce){.research-case *{transition:none!important;animation:none!important}}
