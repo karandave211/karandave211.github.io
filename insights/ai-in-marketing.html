@@ -152,7 +152,8 @@ permalink: /insights/ai-in-marketing/
   const buttons = Array.from(tabs.querySelectorAll('button'));
   const lanes = Array.from(map.querySelectorAll('.lane'));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let selected = 0, timers = [], initialPlayed = false;
+  let selected = 0, timers = [], visible = !('IntersectionObserver' in window);
+  const canPlay = () => visible && !document.hidden && !reduced.matches;
   function clearFlow() {
     timers.forEach(clearTimeout); timers = [];
     map.classList.add('flow-reset');
@@ -162,7 +163,7 @@ permalink: /insights/ai-in-marketing/
   }
   function play() {
     clearFlow();
-    if (reduced.matches) return;
+    if (!canPlay()) return;
     const nodes = lanes[selected].querySelectorAll('.node');
     const connectors = lanes[selected].querySelectorAll('.flow-connector');
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -173,28 +174,35 @@ permalink: /insights/ai-in-marketing/
     later(() => connectors[1].classList.add('flowing'),860);
     later(() => { highlight(2); connectors[1].classList.remove('flowing'); },1200);
     later(() => highlight(-1),1620);
-    later(clearFlow,1800);
+    later(play,1800);
   }
   function select(i, animate) {
     selected = i;
     clearFlow();
     lanes.forEach((lane,j) => { lane.hidden = i !== j; });
     buttons.forEach((button,j) => button.setAttribute('aria-pressed', String(i === j)));
-    if (animate) { initialPlayed = true; play(); }
+    if (animate) play();
   }
   tabs.hidden = false;
   select(0,false);
   buttons.forEach((button,i) => button.addEventListener('click', () => select(i,true)));
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        if (!initialPlayed) { initialPlayed = true; play(); }
-      }
-    },{threshold:.25});
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting;
+      if (visible) play();
+      else clearFlow();
+    },{threshold:0});
     observer.observe(map);
-  } else { initialPlayed = true; play(); }
-  if (reduced.addEventListener) reduced.addEventListener('change', clearFlow);
+  } else play();
+  document.addEventListener('visibilitychange', () => {
+    if (canPlay()) play();
+    else clearFlow();
+  });
+  if (reduced.addEventListener) reduced.addEventListener('change', () => {
+    if (canPlay()) play();
+    else clearFlow();
+  });
 
   const links = Array.from(root.querySelectorAll('.rc-toc a'));
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
