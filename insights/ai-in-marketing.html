@@ -105,6 +105,22 @@ permalink: /insights/ai-in-marketing/
 @media(prefers-reduced-motion:reduce){.rc-ai .node.flow-current{transform:none;box-shadow:none;border-color:#d6dbe3}.rc-ai .method-card:hover{transform:none}}
 .rc-ai .editorial-detail{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}.rc-ai .editorial-detail h3{font-size:18px;margin-bottom:9px}.rc-ai .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.rc-ai .detail-card{padding:17px;border:1px solid var(--line);background:var(--bg);border-radius:8px}.rc-ai .detail-card h3{font-size:15px}.rc-ai .detail-card p{font-size:14px}
 @media(max-width:640px){.rc-ai .detail-grid{grid-template-columns:1fr}}
+
+/* Three full choices with a glimpse of the adjacent choice. */
+.rc-ai .slider-viewport:not([hidden]){display:block;overflow:hidden;width:100%;min-width:0;position:relative;border-bottom:1px solid var(--line);margin-bottom:15px}
+.rc-ai .slider-track{display:flex;position:relative;width:var(--track-width);transform:translate3d(var(--shift,0%),0,0);transition:transform .42s cubic-bezier(.22,.8,.24,1)}
+.rc-ai .slider-track button{flex:0 0 var(--item-width);width:var(--item-width);min-width:0;min-height:52px;border:0;border-radius:0;background:transparent;color:var(--text);font:500 14px Arial,sans-serif;padding:4px 3px 9px;cursor:pointer;transition:color .2s}
+.rc-ai .slider-track button[aria-pressed="true"]{background:transparent;color:var(--ink);font-weight:700;border:0}
+.rc-ai .slider-track button:hover{color:var(--ink)}
+.rc-ai .slider-track button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:5px}
+.rc-ai .sliding-indicator{pointer-events:none;position:absolute;left:0;bottom:0;width:var(--item-width);height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:translateX(var(--indicator-shift,0%));transition:transform .42s cubic-bezier(.22,.8,.24,1)}
+.rc-ai .slider-track button[data-peek="right"] span{display:block;text-align:left;padding-left:10px;white-space:nowrap;opacity:.72}
+.rc-ai .slider-track button[data-peek="left"] span{display:block;text-align:right;padding-right:10px;white-space:nowrap;opacity:.72}
+.rc-ai .slider-viewport::after{content:"";position:absolute;top:0;bottom:1px;width:clamp(14px,3vw,32px);pointer-events:none;z-index:3}
+.rc-ai .slider-viewport[data-peek-side="right"]::after{right:0;background:linear-gradient(to right,transparent,var(--paper))}
+.rc-ai .slider-viewport[data-peek-side="left"]::after{left:0;background:linear-gradient(to left,transparent,var(--paper))}
+@media(max-width:640px){.rc-ai .slider-track button{font-size:12px;min-height:46px}.rc-ai .slider-track button[data-peek="right"] span{padding-left:5px}.rc-ai .slider-track button[data-peek="left"] span{padding-right:5px}}
+@media(prefers-reduced-motion:reduce){.rc-ai .slider-track,.rc-ai .sliding-indicator{transition:none!important}}
 </style>
 <main id="main-content" class="research-case rc-ai"><div class="rc-wrap">
 <a class="rc-back" href="/insights/">← Back to insights</a>
@@ -117,7 +133,7 @@ permalink: /insights/ai-in-marketing/
 <section id="methodology" class="rc-panel"><h2>Methodology</h2><p>Our group reviewed academic literature and published web material, then compared four company examples. We examined the marketing objective, the AI application, and the role of personalization in the business model.</p><div class="method-process"><span>Literature review</span><span class="arrow" aria-hidden="true">→</span><span>Four company examples</span><span class="arrow" aria-hidden="true">→</span><span>Comparative analysis</span></div>
 <div class="method-cards"><article class="method-card"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/></svg></div><h3>Mechanical AI</h3><p>Automation of repetitive tasks, such as processing data and supporting routine marketing operations.</p></article><article class="method-card"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4c-4-4-8 0-7 4-4 2-3 7 0 8 0 5 5 6 7 3 2 3 7 2 7-3 3-1 4-6 0-8 1-4-3-8-7-4v16M5 8l3 2m-3 6 3-2m11-6-3 2m3 6-3-2"/></svg></div><h3>Thinking AI</h3><p>Analytical prediction, targeting and personalized decision-making.</p></article><article class="method-card"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20 4 12C-1 7 6 1 12 7c6-6 13 0 8 5z"/></svg></div><h3>Feeling AI</h3><p>Emerging approaches that seek to interpret emotions and support customer relationships.</p></article></div><div class="editorial-detail"><h3>How the comparison was structured</h3><p>The case studies were selected as examples of four different applications of AI in digital businesses. The dissertation examines the business model, core application of AI, types of information used for personalization, and intended marketing objective. The comparison connects these examples to the Mechanical, Thinking and Feeling AI framework.</p><div class="detail-grid"><article class="detail-card"><h3>Automation and efficiency</h3><p>Mechanical AI supports routine activities and reduces repetitive work, allowing marketers to focus on tasks that require judgment.</p></article><article class="detail-card"><h3>Prediction and personalization</h3><p>Thinking AI uses patterns in available information to help decide which product, message or content may be relevant.</p></article><article class="detail-card"><h3>Customer relationships</h3><p>Feeling AI explores more responsive interactions that account for emotional or contextual signals. The dissertation treats this as an emerging research area.</p></article><article class="detail-card"><h3>Evidence approach</h3><p>Academic literature and published company examples were interpreted qualitatively. The research did not test algorithms or collect proprietary performance data.</p></article></div></div></section>
 <section id="findings" class="rc-panel"><h2>Comparing the four platforms</h2><p>The dissertation's qualitative comparison suggests that the business objective determines the way AI is applied, rather than one universal approach to AI marketing.</p>
-<div class="strategy" id="strategy-map"><div class="strategy-tabs" hidden role="group" aria-label="Choose a platform"><button type="button" data-platform="0" aria-pressed="true">Meta</button><button type="button" data-platform="1" aria-pressed="false">Amazon</button><button type="button" data-platform="2" aria-pressed="false">Spotify</button><button type="button" data-platform="3" aria-pressed="false">Netflix</button></div>
+<div class="strategy" id="strategy-map"><div class="strategy-tabs slider-viewport" hidden role="group" aria-label="Choose a platform"><div class="slider-track"><button type="button" data-platform="0" aria-pressed="true"><span>Meta</span></button><button type="button" data-platform="1" aria-pressed="false"><span>Amazon</span></button><button type="button" data-platform="2" aria-pressed="false"><span>Spotify</span></button><button type="button" data-platform="3" aria-pressed="false"><span>Netflix</span></button><span class="sliding-indicator" aria-hidden="true"></span></div></div>
 <div class="lane"><div class="node"><span class="node-label">Business model</span><b>Meta</b><small>Advertising</small></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">AI application</span><span>Audience targeting and ad optimization to support advertiser outcomes.</span></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">Marketing objective</span><strong class="objective-text">Advertiser outcomes</strong></div></div>
 <div class="lane"><div class="node"><span class="node-label">Business model</span><b>Amazon</b><small>E-commerce</small></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">AI application</span><span>Recommendations and personalization intended to support product discovery and sales.</span></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">Marketing objective</span><strong class="objective-text">Product discovery and sales</strong></div></div>
 <div class="lane"><div class="node"><span class="node-label">Business model</span><b>Spotify</b><small>Audio streaming</small></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">AI application</span><span>Personalized discovery, playlists and engagement to support retention.</span></div><span class="flow-connector" aria-hidden="true"><span class="flow-track"></span><span class="flow-fill"></span><span class="flow-tip"></span></span><div class="node"><span class="node-label">Marketing objective</span><strong class="objective-text">Retention</strong></div></div>
@@ -149,6 +165,46 @@ permalink: /insights/ai-in-marketing/
 (() => {
   const root = document.querySelector('.research-case.rc-ai');
   if (!root) return;
+
+  // Keep three full selectors visible; reveal the next (or previous at the end).
+  function bindSlider(group, items, onSelect) {
+    const sliderTrack = group.querySelector('.slider-track');
+    const indicator = group.querySelector('.sliding-indicator');
+    const count = items.length;
+    sliderTrack.style.setProperty('--track-width', (count * 30) + '%');
+    sliderTrack.style.setProperty('--item-width', (100 / count) + '%');
+    let current = 0;
+    function selectItem(i, notify) {
+      const start = Math.max(0, Math.min(count - 3, i - 1));
+      const atEnd = start === count - 3;
+      const peek = atEnd ? start - 1 : start + 3;
+      current = i;
+      group.dataset.peekSide = atEnd ? 'left' : 'right';
+      sliderTrack.style.setProperty('--shift', (-(atEnd ? start - 1 / 3 : start) * 100 / count) + '%');
+      indicator.style.setProperty('--indicator-shift', (i * 100) + '%');
+      items.forEach((item,j) => {
+        const visible = (j >= start && j < start + 3) || j === peek;
+        item.tabIndex = j === i ? 0 : -1;
+        item.dataset.peek = j === peek ? (atEnd ? 'left' : 'right') : '';
+        item.setAttribute('aria-hidden', String(!visible));
+        item.inert = !visible;
+      });
+      if (notify) onSelect(i);
+    }
+    items.forEach((item,i) => item.addEventListener('click', () => {
+      selectItem(i,true);
+      item.focus({preventScroll:true});
+    }));
+    group.addEventListener('keydown', e => {
+      const keys = {ArrowLeft:Math.max(0,current-1),ArrowRight:Math.min(count-1,current+1),Home:0,End:count-1};
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      selectItem(keys[e.key],true);
+      items[keys[e.key]].focus({preventScroll:true});
+    });
+    selectItem(0,false);
+  }
+
   const map = root.querySelector('#strategy-map');
   const tabs = map.querySelector('.strategy-tabs');
   const buttons = Array.from(tabs.querySelectorAll('button'));
@@ -187,7 +243,7 @@ permalink: /insights/ai-in-marketing/
   }
   tabs.hidden = false;
   select(0,false);
-  buttons.forEach((button,i) => button.addEventListener('click', () => select(i,true)));
+  bindSlider(tabs, buttons, i => select(i,true));
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
