@@ -43,20 +43,21 @@ permalink: /insights/ai-in-marketing/
 .rc-ai .strategy-tabs button{font:600 14px Arial,sans-serif;color:var(--ink);background:white;border:1px solid var(--line);border-radius:7px;min-height:44px;padding:9px 5px;cursor:pointer}
 .rc-ai .strategy-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}
 .rc-ai .strategy-tabs button:focus-visible{outline:3px solid #cd8d20;outline-offset:3px}
-.rc-ai .lane:not([hidden]){display:grid;grid-template-columns:minmax(0,.82fr) 34px minmax(0,1.18fr) 34px minmax(0,.92fr);align-items:stretch;padding:15px 11px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.rc-ai .node{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:154px;padding:14px 11px;background:#fff;color:var(--ink);border:1px solid #d6dbe3;border-radius:7px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;transition:transform .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out}
+.rc-ai .lane:not([hidden]){display:grid;grid-template-columns:minmax(0,.82fr) 34px minmax(0,1.18fr) 34px minmax(0,.92fr);align-items:stretch;padding:4px 0;background:transparent;border:0}
+.rc-ai .node{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:138px;padding:12px 11px;background:transparent;color:var(--ink);border:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere;transition:transform .18s ease-out}
 .rc-ai .node b{font:400 clamp(21px,3vw,27px)/1.15 Georgia,serif;letter-spacing:-.02em;margin-bottom:3px}
 .rc-ai .node small{font-size:12px;color:var(--text)}
-.rc-ai .node-label{font-size:11px;font-weight:600;line-height:1.35;margin-bottom:12px;color:var(--text)}
+.rc-ai .node-label{font-size:11px;font-weight:600;line-height:1.35;margin-bottom:12px;color:var(--text);transition:color .18s ease-out}
+.rc-ai .node.flow-current .node-label{color:var(--ink)}
 .rc-ai .objective-text{font-size:clamp(18px,2.1vw,23px);line-height:1.25}
-.rc-ai .node.flow-current{z-index:2;border-color:#a4acb9;box-shadow:0 6px 16px rgba(24,34,56,.13),0 1px 4px rgba(24,34,56,.07);transform:translateY(-3px)}
+.rc-ai .node.flow-current{z-index:2;transform:translateY(-3px) scale(1.025)}
 .rc-ai .flow-connector{position:relative;display:block;align-self:center;height:24px;min-width:0}
 .rc-ai .flow-track,.rc-ai .flow-fill{display:block;position:absolute;top:calc(50% - 1.5px);left:0;right:8px;height:3px;border-radius:6px;background:#d6dbe3}
 .rc-ai .flow-fill{background:#7f8999;transform-origin:left center;transform:scaleX(0);transition:transform 340ms cubic-bezier(.42,0,.2,1)}
 .rc-ai .flow-tip{position:absolute;right:3px;top:calc(50% - 5px);height:10px;width:10px;border-top:2px solid #b7bfcb;border-right:2px solid #b7bfcb;transform:rotate(45deg);transition:border-color .2s}
 .rc-ai .flow-connector.flowing .flow-fill{transform:scaleX(1)}
 .rc-ai .flow-connector.flowing .flow-tip{border-color:#7f8999}
-.rc-ai .flow-reset .node,.rc-ai .flow-reset .flow-fill,.rc-ai .flow-reset .flow-tip{transition:none!important}
+.rc-ai .flow-reset .node,.rc-ai .flow-reset .node-label,.rc-ai .flow-reset .flow-fill,.rc-ai .flow-reset .flow-tip{transition:none!important}
 .rc-ai .rc-panel .qualifier{font-size:12px;line-height:1.55;margin-top:13px}
 .rc-ai .insight-block{margin-top:25px;border-radius:10px;padding:22px;display:grid;gap:10px;background:var(--tint);grid-template-columns:minmax(95px,.35fr) 1fr;align-items:center;border-left:4px solid var(--accent)}
 .rc-ai .insight-block .eyebrow{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
@@ -93,8 +94,8 @@ permalink: /insights/ai-in-marketing/
 .rc-ai .method-card{display:grid;grid-template-columns:43px 1fr;gap:0 12px}.rc-ai .method-card .icon-box{grid-row:span 2}.rc-ai .method-card h3{margin-top:0}
 .rc-ai .action{grid-template-columns:40px 1fr;gap:5px 11px}.rc-ai .action-icon{grid-row:span 2}.rc-ai .action p{grid-column:2}
 .rc-ai .related-photo{order:0;min-height:0;height:auto;aspect-ratio:16/9}.rc-ai .related-body{padding:0 18px 18px}
-.rc-ai .lane:not([hidden]){grid-template-columns:1fr;padding:13px}
-.rc-ai .node{min-height:0;padding:14px}.rc-ai .node.flow-current{transform:translateY(-2px)}
+.rc-ai .lane:not([hidden]){grid-template-columns:1fr;padding:4px 0}
+.rc-ai .node{min-height:0;padding:12px 11px}.rc-ai .node.flow-current{transform:translateY(-2px) scale(1.015)}
 .rc-ai .flow-connector{width:24px;height:32px;justify-self:center;align-self:stretch}
 .rc-ai .flow-track,.rc-ai .flow-fill{left:calc(50% - 1.5px);right:auto;top:0;bottom:8px;width:3px;height:auto}
 .rc-ai .flow-fill{transform-origin:center top;transform:scaleY(0)}.rc-ai .flow-connector.flowing .flow-fill{transform:scaleY(1)}
@@ -102,7 +103,7 @@ permalink: /insights/ai-in-marketing/
 .rc-ai .strategy-tabs button{font-size:12px}
 }
 @media(max-width:450px){.rc-ai .method-process{flex-direction:column;align-items:stretch}.rc-ai .method-process .arrow{text-align:center;transform:rotate(90deg)}.rc-ai .limits,.rc-ai .insight-block{grid-template-columns:1fr}.rc-ai .insight-block{gap:6px}}
-@media(prefers-reduced-motion:reduce){.rc-ai .node.flow-current{transform:none;box-shadow:none;border-color:#d6dbe3}.rc-ai .method-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.rc-ai .node.flow-current{transform:none}.rc-ai .method-card:hover{transform:none}}
 .rc-ai .editorial-detail{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}.rc-ai .editorial-detail h3{font-size:18px;margin-bottom:9px}.rc-ai .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.rc-ai .detail-card{padding:17px;border:1px solid var(--line);background:var(--bg);border-radius:8px}.rc-ai .detail-card h3{font-size:15px}.rc-ai .detail-card p{font-size:14px}
 @media(max-width:640px){.rc-ai .detail-grid{grid-template-columns:1fr}}
 
