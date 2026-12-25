@@ -1,0 +1,58 @@
+{% assign parts = include.body | split: '<!--research-panels-start-->' %}
+{% assign tail = parts[1] | split: '<!--research-panels-end-->' %}
+{% assign nav_parts = parts[0] | split: '<!--research-nav-start-->' %}
+{% assign nav_tail = nav_parts[1] | split: '<!--research-nav-end-->' %}
+{% assign bank = tail[0] | split: '<!--research-panel:' %}
+{% assign section_count = include.config.sections | size %}
+<style>
+.research-case .rc-panel[data-research-design="editorial"]{background:transparent;border-color:transparent;border-radius:0;box-shadow:none;border-bottom:1px solid var(--rc-line)}
+.research-case .rc-panel[data-research-design="accent"]{border-top:4px solid var(--rc-accent);background:var(--rc-card)}
+.research-case .rc-panel[data-research-design="compact"]{padding:clamp(16px,2vw,26px)}
+.research-case .builder-extra p{white-space:pre-line}
+.research-case .builder-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.research-case .builder-columns article{border-top:2px solid var(--rc-accent);padding-top:14px;min-width:0;overflow-wrap:anywhere}
+.research-case .builder-playbook>article{display:grid;grid-template-columns:minmax(110px,.7fr) 1fr;gap:14px;border-top:1px solid var(--rc-line);padding:15px 0}
+@media(max-width:640px){.research-case .builder-columns,.research-case .builder-playbook>article{grid-template-columns:1fr;gap:8px}}
+</style>
+{{ nav_parts[0] }}
+<nav class="rc-toc" aria-label="Case study contents"><strong>{{ include.copy.navigation.label_1 | escape }}</strong>
+{% for item in include.config.sections %}
+  {% assign label = item.title %}
+  {% if item.kind == 'existing' %}
+    {% assign label = include.copy.navigation[item.label_key] %}
+  {% endif %}
+  <a href="#{{ item.id | escape }}">{{ label | escape }}</a>
+{% endfor %}
+<div class="toc-status" id="toc-status" hidden>Section 1 of {{ section_count }}</div><div class="toc-track" hidden role="progressbar" aria-label="Current section position" aria-valuemin="1" aria-valuemax="{{ section_count }}" aria-valuenow="1"><div class="toc-fill"></div></div></nav>
+{{ nav_tail[1] }}
+{% for item in include.config.sections %}
+  {% assign design = item.design | default: 'original' | escape %}
+  {% if item.kind == 'existing' %}
+    {% for fragment in bank %}
+      {% assign fragment_id = fragment | split: '-->' | first %}
+      {% if fragment_id == item.id %}
+        {% assign marker = fragment_id | append: '-->' %}
+        {% assign section_markup = fragment | remove_first: marker %}
+        {% assign design_attr = '<section data-research-design="' | append: design | append: '"' %}
+        {% if item.id == 'findings' %}
+          {% assign motion = include.config.animation | default: 'loop' | escape %}
+          {% assign design_attr = design_attr | append: ' data-research-animation="' | append: motion | append: '"' %}
+        {% endif %}
+        {% assign design_attr = design_attr | append: ' ' %}
+        {{ section_markup | replace_first: '<section ', design_attr }}
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <section id="{{ item.id | escape }}" class="rc-panel builder-extra" data-research-design="{{ design }}">
+      <h2>{{ item.title | escape }}</h2>
+      {% if item.kind == 'callout' %}
+        <div class="question"><p>{{ item.text | escape }}</p></div>
+      {% elsif item.kind == 'evidence' %}
+        <div class="builder-columns"><article><h3>{{ item.heading_a | escape }}</h3><p>{{ item.text | escape }}</p></article><article><h3>{{ item.heading_b | escape }}</h3><p>{{ item.text_b | escape }}</p></article></div>
+      {% elsif item.kind == 'playbook' %}
+        <div class="builder-playbook"><article><h3>{{ item.heading_a | escape }}</h3><p>{{ item.text | escape }}</p></article><article><h3>{{ item.heading_b | escape }}</h3><p>{{ item.text_b | escape }}</p></article></div>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endfor %}
+{{ tail[1] }}

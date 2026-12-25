@@ -43,6 +43,7 @@
   }
 
   const map = root.querySelector('#strategy-map');
+  if (map) {
   const tabs = map.querySelector('.strategy-tabs');
   const buttons = Array.from(tabs.querySelectorAll('button'));
   const lanes = Array.from(map.querySelectorAll('.lane'));
@@ -51,7 +52,8 @@
 {% if include.variant == 'ev' %}
   const copies = Array.from(root.querySelectorAll(".driver-copy article"));
 {% endif %}
-  const canPlay = () => visible && !document.hidden && !reduced.matches;
+  const mode = map.closest('[data-research-animation]')?.dataset.researchAnimation || 'loop';
+  const canPlay = () => mode !== 'off' && visible && !document.hidden && !reduced.matches;
   function clearFlow() {
     timers.forEach(clearTimeout); timers = [];
     map.classList.add('flow-reset');
@@ -72,7 +74,7 @@
     later(() => connectors[1].classList.add('flowing'),860);
     later(() => { highlight(2); connectors[1].classList.remove('flowing'); },1200);
     later(() => highlight(-1),1620);
-    later(play,1800);
+    if (mode === 'loop') later(play,1800);
   }
   function select(i, animate) {
     selected = i;
@@ -104,9 +106,11 @@
     if (canPlay()) play();
     else clearFlow();
   });
+  }
 
 {% if include.variant == 'ev' %}
   const brandRoot = root.querySelector('#brands');
+  if (brandRoot) {
   const brandButtons = Array.from(brandRoot.querySelectorAll('button'));
   const brandDetails = Array.from(brandRoot.querySelectorAll('.brand-detail'));
   let selectedBrand = 0;
@@ -117,12 +121,14 @@
   }
   bindSlider(brandRoot.querySelector('.brand-tabs'), brandButtons, i => { selectedBrand = i; showBrands(); });
   showBrands();
+  }
 {% endif %}
   const links = Array.from(root.querySelectorAll('.rc-toc a'));
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   const status = root.querySelector('.toc-status');
   const track = root.querySelector('.toc-track');
   const fill = root.querySelector('.toc-fill');
+  if (!links.length || !status || !track || !fill) return;
   status.hidden = track.hidden = false;
   let active = -1, pending = false;
   function updateNav() {

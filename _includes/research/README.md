@@ -30,3 +30,13 @@ python3 scripts/build_research_studio.py
 ```
 
 Keep the generated Studio file in sync when opening a PR. The generator does not publish; production builds continue to render the research directly from data and templates.
+
+## Visual section builder
+
+Insights Studio now supports reordering (drag or keyboard-accessible arrows), removing and restoring existing research sections, adding research callouts/evidence boundaries/playbook rows, changing visual treatment, and choosing connector motion. Introduction, overview and related research remain pinned. An approved layout is opt-in: `_data/research_layouts.json` is empty initially, so both public pages retain their original approved layout. No layout change is published from Studio.
+
+Download/open `scripts/research-studio.html` to edit a local draft. Export `research_content.json` and/or `research_layouts.json` individually, then replace the matching files under `_data/` on a separate review branch. Removing a section from layout preserves the original copy. Added sections need your own complete text before layout export. Review changes to research scope, internal anchors, and SEO before publishing. Default section designs, the existing 1.8-second animation loop, and reduced-motion support are preserved unless explicitly changed in layout data.
+
+The layout renderer assembles existing section markup server-side at build time in the selected order. Navigation is generated from that order, maintaining static content for crawlers. Optional extra sections are escaped. No new dependency or public editor route is introduced. With a nonempty layout configured, its visual treatments are included only on that research page.
+
+After changing content, layout or templates, run `python3 scripts/validate_research_content.py` and `python3 scripts/build_research_studio.py`. Keep the generated HTML in sync. The generator reads the editor shell (`scripts/research-studio-template.html`) and embeds the current source templates, data and interaction code. Studio never stores credentials or directly commits; it exports files for your normal approval workflow.

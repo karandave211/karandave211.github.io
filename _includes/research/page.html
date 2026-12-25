@@ -2,9 +2,17 @@
 {% assign research_copy = site.data.research_content[include.key] %}
 <link rel="stylesheet" href="/assets/research-case.css">
 {% include research/components-style.html variant=research_variant %}
+{% assign research_layout = site.data.research_layouts[include.key] %}
+{% capture research_body %}
 {% if research_variant == 'ev' %}
 {% include research/ev-body.html copy=research_copy %}
 {% else %}
 {% include research/marketing-body.html copy=research_copy %}
+{% endif %}
+{% endcapture %}
+{% if research_layout %}
+{% include research/layout-render.html body=research_body config=research_layout copy=research_copy variant=research_variant %}
+{% else %}
+{{ research_body }}
 {% endif %}
 {% include research/components-script.html variant=research_variant %}
