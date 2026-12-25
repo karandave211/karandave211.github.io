@@ -1,0 +1,10 @@
+{% assign research_variant = include.variant %}
+{% assign research_copy = site.data.research_content[include.key] %}
+<link rel="stylesheet" href="/assets/research-case.css">
+{% include research/components-style.html variant=research_variant %}
+{% if research_variant == 'ev' %}
+{% include research/ev-body.html copy=research_copy %}
+{% else %}
+{% include research/marketing-body.html copy=research_copy %}
+{% endif %}
+{% include research/components-script.html variant=research_variant %}
